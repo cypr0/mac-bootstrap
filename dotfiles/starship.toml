@@ -1,0 +1,114 @@
+# ==============================
+# Starship Prompt Configuration
+# ==============================
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Add a newline between prompt lines
+add_newline = true
+
+# ==============================
+# Status / Exit Code
+# ==============================
+[status]
+disabled = false
+format = "[$symbol$status]($style) "
+symbol = "✖ "
+style = "bold red"
+pipestatus = true
+map_symbol = true
+
+# ==============================
+# Username and Host
+# ==============================
+[username]
+style_user = "yellow bold"
+show_always = false
+
+[hostname]
+style = "cyan"
+ssh_only = true
+
+# ==============================
+# Current Directory
+# ==============================
+[directory]
+truncation_length = 3
+style = "bold blue"
+truncate_to_repo = false
+
+# ==============================
+# Git Integration
+# ==============================
+[git_branch]
+symbol = "🌱 "
+style = "green bold"
+
+[git_status]
+conflicted = "🔥"
+ahead = "⬆️ "
+behind = "⬇️ "
+diverged = "🔀 "
+untracked = "🆕 "
+stashed = "📦 "
+modified = "📝 "
+staged = "✔️ "
+renamed = "✏️ "
+deleted = "❌ "
+style = "bold red"
+
+# ==============================
+# Node.js Version
+# ==============================
+[nodejs]
+format = "via [⏩ $version]($style) "
+style = "green"
+
+# ==============================
+# Python Version
+# ==============================
+[python]
+format = "🐍 [$version]($style)"
+style = "yellow"
+
+# ==============================
+# Kubernetes Context
+# ==============================
+[kubernetes]
+format = "☸️ [$context]($style)"
+style = "magenta"
+disabled = false
+
+# ==============================
+# Time Module
+# ==============================
+[time]
+disabled = false
+format = "🕒 [$time]($style)"
+style = "bold blue"
+use_12hr = false
+
+# ==============================
+# Battery Module
+# ==============================
+[battery]
+disabled = false
+full_symbol = "🔋 "
+charging_symbol = "⚡️ "
+discharging_symbol = "🔌 "
+unknown_symbol = "❓ "
+empty_symbol = "💀 "
+format = "[$symbol$percentage]($style) "
+
+# Show battery below 10% in red
+[[battery.display]]
+threshold = 10
+style = "bold red"
+
+# Show battery between 10% and 30% in yellow
+[[battery.display]]
+threshold = 30
+style = "bold yellow"
+discharging_symbol = "💦 "
+
+# Above 30% battery, indicator is hidden automatically

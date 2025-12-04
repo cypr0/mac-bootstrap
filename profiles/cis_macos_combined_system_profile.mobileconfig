@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadDisplayName</key>
+			<string>Software Update</string>
+			<key>PayloadIdentifier</key>
+			<string>com.apple.SoftwareUpdate.B90880D1-1334-4C14-9C52-3F6F5BBF4C23</string>
+			<key>PayloadType</key>
+			<string>com.apple.SoftwareUpdate</string>
+			<key>PayloadUUID</key>
+			<string>B90880D1-1334-4C14-9C52-3F6F5BBF4C23</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>BackupDestURL</key>
+			<string>smb://192.168.10.100/atm</string>
+			<key>PayloadDisplayName</key>
+			<string>Time Machine</string>
+			<key>PayloadIdentifier</key>
+			<string>com.apple.MCX.TimeMachine.B0C1C56A-AD21-4A89-BD5D-AD968B4CDF61</string>
+			<key>PayloadType</key>
+			<string>com.apple.MCX.TimeMachine</string>
+			<key>PayloadUUID</key>
+			<string>B0C1C56A-AD21-4A89-BD5D-AD968B4CDF61</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>EnableFirewall</key>
+			<true/>
+			<key>EnableStealthMode</key>
+			<true/>
+			<key>PayloadDisplayName</key>
+			<string>Firewall</string>
+			<key>PayloadIdentifier</key>
+			<string>com.apple.security.firewall.61F1260A-8605-4A5F-BB14-FFD26BE39543</string>
+			<key>PayloadType</key>
+			<string>com.apple.security.firewall</string>
+			<key>PayloadUUID</key>
+			<string>61F1260A-8605-4A5F-BB14-FFD26BE39543</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>DestroyFVKeyOnStandby</key>
+			<true/>
+			<key>DisableGuestAccount</key>
+			<true/>
+			<key>PayloadDisplayName</key>
+			<string>Energy Saver, FileVault, Time Server, Mobile Accounts and Guest Account</string>
+			<key>PayloadIdentifier</key>
+			<string>com.apple.MCX.1889C5BC-69F3-4242-BC3E-B29E1318B120</string>
+			<key>PayloadType</key>
+			<string>com.apple.MCX</string>
+			<key>PayloadUUID</key>
+			<string>1889C5BC-69F3-4242-BC3E-B29E1318B120</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>com.apple.EnergySaver.desktop.ACPower</key>
+			<dict>
+				<key>Wake On Modem Ring</key>
+				<integer>0</integer>
+				<key>Wake on LAN</key>
+				<integer>0</integer>
+			</dict>
+			<key>com.apple.EnergySaver.portable.ACPower</key>
+			<dict>
+				<key>Wake On Modem Ring</key>
+				<integer>0</integer>
+				<key>Wake on LAN</key>
+				<integer>0</integer>
+			</dict>
+			<key>com.apple.EnergySaver.portable.BatteryPower</key>
+			<dict>
+				<key>Wake On Modem Ring</key>
+				<integer>0</integer>
+				<key>Wake on LAN</key>
+				<integer>0</integer>
+			</dict>
+			<key>dontAllowFDEDisable</key>
+			<true/>
+			<key>timeZone</key>
+			<string>Europe/Berlin</string>
+		</dict>
+		<dict>
+			<key>AllowIdentifiedDevelopers</key>
+			<true/>
+			<key>EnableAssessment</key>
+			<true/>
+			<key>PayloadDisplayName</key>
+			<string>System Policy Control</string>
+			<key>PayloadIdentifier</key>
+			<string>com.apple.systempolicy.control.A9A898F6-10B6-4F16-A9F9-7725CD0148C2</string>
+			<key>PayloadType</key>
+			<string>com.apple.systempolicy.control</string>
+			<key>PayloadUUID</key>
+			<string>A9A898F6-10B6-4F16-A9F9-7725CD0148C2</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>PayloadDisplayName</key>
+			<string>Restrictions</string>
+			<key>PayloadIdentifier</key>
+			<string>com.apple.applicationaccess.0352246D-2404-4E34-B281-A1AC6CC83ECA</string>
+			<key>PayloadType</key>
+			<string>com.apple.applicationaccess</string>
+			<key>PayloadUUID</key>
+			<string>0352246D-2404-4E34-B281-A1AC6CC83ECA</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>allowAirDrop</key>
+			<false/>
+			<key>allowAirPlayIncomingRequests</key>
+			<false/>
+			<key>allowApplePersonalizedAdvertising</key>
+			<false/>
+			<key>allowAssistant</key>
+			<true/>
+			<key>allowContentCaching</key>
+			<false/>
+			<key>allowDiagnosticSubmission</key>
+			<false/>
+			<key>allowExternalIntelligenceIntegrations</key>
+			<true/>
+			<key>allowExternalIntelligenceIntegrationsSignIn</key>
+			<true/>
+			<key>allowMailSummary</key>
+			<false/>
+			<key>allowMediaSharingModification</key>
+			<false/>
+			<key>allowWritingTools</key>
+			<false/>
+			<key>forceOnDeviceOnlyDictation</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>PayloadDisplayName</key>
+			<string>Screensaver</string>
+			<key>PayloadIdentifier</key>
+			<string>com.apple.screensaver.FE5EFA30-613E-40E1-9B55-73E63320D646</string>
+			<key>PayloadType</key>
+			<string>com.apple.screensaver</string>
+			<key>PayloadUUID</key>
+			<string>FE5EFA30-613E-40E1-9B55-73E63320D646</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>askForPassword</key>
+			<true/>
+			<key>askForPasswordDelay</key>
+			<integer>5</integer>
+			<key>idleTime</key>
+			<integer>900</integer>
+		</dict>
+		<dict>
+			<key>PayloadDisplayName</key>
+			<string>Login Window</string>
+			<key>PayloadIdentifier</key>
+			<string>com.apple.loginwindow.55DD66C5-0BE2-4F8E-A4EF-257BDAD5BA29</string>
+			<key>PayloadType</key>
+			<string>com.apple.loginwindow</string>
+			<key>PayloadUUID</key>
+			<string>55DD66C5-0BE2-4F8E-A4EF-257BDAD5BA29</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>RetriesUntilHint</key>
+			<integer>0</integer>
+			<key>SHOWFULLNAME</key>
+			<true/>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>CIS macOS Hardening Profile – Configuration for system and application settings in system scope
+This configuration profile consolidates multiple CIS macOS security requirements that can be applied via system profiles. It includes settings for Terminal, Finder, Safari, and other system/application preferences where applicable. The profile enforces security and privacy configurations recommended by the CIS benchmark while reducing manual user interaction. It contains Level 1 and certain Level 2 requirements.</string>
+	<key>PayloadDisplayName</key>
+	<string>CIS Apple macOS 15.0 Sequoia Benchmark v1.1.0 - 06-30-2025 - System Main</string>
+	<key>PayloadIdentifier</key>
+	<string>com.cis.systemsettings</string>
+	<key>PayloadOrganization</key>
+	<string>Philipp Rosch</string>
+	<key>PayloadScope</key>
+	<string>System</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>514F6441-2B4B-492A-9C15-AC1E58A070FE</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>TargetDeviceType</key>
+	<integer>5</integer>
+</dict>
+</plist>

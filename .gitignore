@@ -1,0 +1,83 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.Spotlight-V100
+.Trashes
+.VolumeIcon.icns
+
+# Editor directories and temp files
+.vscode/
+.idea/
+*.swp
+*~
+# Swap and temporary files created by editors
+.#*
+
+# Logs and databases
+*.log
+*.sql
+*.sqlite
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.local
+pip-wheel-metadata/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+build/
+.cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp.*
+
+# Ruby
+.bundle/
+vendor/bundle/
+*.gem
+
+# Binary and certificate files
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Backup files
+*.bak
+*.orig
+
+# System files
+Thumbs.db
+
+# Ignore IDE/project files which are usually local
+*.sublime-project
+*.sublime-workspace
+
+# Coverage, test and build artifacts
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# mac-bootstrap: local or runtime artifacts
+.cache/
+tmp/
+logs/
+
+# Do NOT ignore these repository-managed config/profile files:
+# - files in `profiles/` and `dotfiles/` are intentionally tracked.
