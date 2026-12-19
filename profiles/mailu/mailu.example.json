@@ -1,0 +1,20 @@
+{
+  "organization": "Example",
+  "mail_host": "mail.example.com",
+  "dav_host": "webmail.example.com",
+  "accounts": [
+    {
+      "label": "Mailu Max",
+      "name": "Max Mustermann",
+      "email": "max@example.com",
+      "mail": true,
+      "calendar": true,
+      "contacts": true
+    },
+    {
+      "label": "Mailu Erika",
+      "email": "erika@example.com",
+      "calendar": true
+    }
+  ]
+}

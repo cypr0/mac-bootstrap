@@ -152,6 +152,21 @@ for profile in "$PROFILES_DIR"/*user_profile.mobileconfig; do
         echo "✅ User-level profile installation confirmed."
     fi
 done
+# Mailu accounts (optional): rendered from a local config outside the repo,
+# because it holds personal addresses. The profile has no passwords; macOS
+# asks for them during installation.
+MAILU_CONFIG="$HOME/.config/mac-bootstrap/mailu.json"
+if [[ -f "$MAILU_CONFIG" ]]; then
+    if profiles list -o stdout | awk '/attributeIdentifier:/ {print $2}' | grep -q '^com.settings.mailu$'; then
+        echo "✅ Mailu accounts profile already installed. Skipping."
+    else
+        echo "📬 Rendering the Mailu accounts profile from $MAILU_CONFIG..."
+        python3 -I "$PROFILES_DIR/mailu/render_profile.py" --config "$MAILU_CONFIG" --install
+        read -p "ℹ️ Press Enter once you have installed the Mailu accounts profile in System Settings..."
+    fi
+else
+    echo "ℹ️ No $MAILU_CONFIG found; skipping the Mailu accounts profile."
+fi
 echo "ℹ️ All profiles processed."
 
 # ==============================
