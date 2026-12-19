@@ -1,0 +1,20 @@
+# Keeps the SHA-pinned actions in .github/workflows current. Dependabot
+# updates the SHA and the "# vX.Y.Z" comment next to it together.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+      timezone: Europe/Berlin
+    # Do not propose a release younger than 3 days: compromised releases
+    # are usually pulled within that window.
+    cooldown:
+      default-days: 3
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
+      include: scope
