@@ -8,7 +8,7 @@
 			<key>AcknowledgedDataCollectionPolicy</key>
 			<string>RequiredDataOnly</string>
 			<key>ChannelName</key>
-			<string>Production</string>
+			<string>Current</string>
 			<key>DisableInsiderCheckbox</key>
 			<true/>
 			<key>HowToCheck</key>
@@ -25,8 +25,6 @@
 			<string>4D69276C-3D2E-4502-A3C1-6BBFA11F2A03</string>
 			<key>PayloadVersion</key>
 			<integer>1</integer>
-			<key>UpdateCheckFrequency</key>
-			<integer>180</integer>
 			<key>UpdateCheckInterval</key>
 			<integer>240</integer>
 			<key>UpdateDeadline.DaysBeforeForcedQuit</key>
@@ -80,11 +78,27 @@
 			<key>SendAllTelemetryEnabled</key>
 			<false/>
 		</dict>
+		<dict>
+			<key>DiagnosticDataTypePreference</key>
+			<string>ZeroDiagnosticData</string>
+			<key>OptionalConnectedExperiencesPreference</key>
+			<false/>
+			<key>PayloadDisplayName</key>
+			<string>Microsoft Office Privacy</string>
+			<key>PayloadIdentifier</key>
+			<string>com.microsoft.office.4BAF654D-1CA4-45E7-9FBF-306D7DB938F4</string>
+			<key>PayloadType</key>
+			<string>com.microsoft.office</string>
+			<key>PayloadUUID</key>
+			<string>4BAF654D-1CA4-45E7-9FBF-306D7DB938F4</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
 	</array>
 	<key>PayloadDescription</key>
 	<string>Configures telemetry and update settings for Microsoft products</string>
 	<key>PayloadDisplayName</key>
-	<string>Microsoft Telemetry and Update Settings - 10-26-2025</string>
+	<string>Microsoft Telemetry and Update Settings</string>
 	<key>PayloadIdentifier</key>
 	<string>com.microsoft.settings</string>
 	<key>PayloadOrganization</key>
@@ -96,7 +110,7 @@
 	<key>PayloadUUID</key>
 	<string>12191034-4F8A-4ED3-A654-A75D68CE0D17</string>
 	<key>PayloadVersion</key>
-	<integer>1</integer>
+	<integer>2</integer>
 	<key>TargetDeviceType</key>
 	<integer>5</integer>
 </dict>
