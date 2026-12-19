@@ -136,12 +136,40 @@
 			<key>WebKitStorageBlockingPolicy</key>
 			<integer>1</integer>
 		</dict>
+		<dict>
+			<key>PayloadDisplayName</key>
+			<string>Siri</string>
+			<key>PayloadIdentifier</key>
+			<string>com.apple.Siri.C4CC6A80-8AAD-4BE1-9969-C05E4265B9E9</string>
+			<key>PayloadType</key>
+			<string>com.apple.Siri</string>
+			<key>PayloadUUID</key>
+			<string>C4CC6A80-8AAD-4BE1-9969-C05E4265B9E9</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>VoiceTriggerUserEnabled</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>AXSAudioDonationSiriImprovementEnabled</key>
+			<false/>
+			<key>PayloadDisplayName</key>
+			<string>Accessibility</string>
+			<key>PayloadIdentifier</key>
+			<string>com.apple.Accessibility.E737205B-E898-4793-B7B2-8EB6FB36F910</string>
+			<key>PayloadType</key>
+			<string>com.apple.Accessibility</string>
+			<key>PayloadUUID</key>
+			<string>E737205B-E898-4793-B7B2-8EB6FB36F910</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
 	</array>
 	<key>PayloadDescription</key>
 	<string>CIS macOS Hardening Profile – Configuration for system and application settings in user scope
 This configuration profile consolidates multiple CIS macOS security requirements that can be applied via system profiles. It includes settings for Terminal, Finder, Safari, and other system/application preferences where applicable. The profile enforces security and privacy configurations recommended by the CIS benchmark while reducing manual user interaction. It contains Level 1 and certain Level 2 requirements.</string>
 	<key>PayloadDisplayName</key>
-	<string>CIS Apple macOS 15.0 Sequoia Benchmark v1.1.0 - 06-30-2025 - User Main</string>
+	<string>CIS Apple macOS 27 Golden Gate Benchmark v1.0.0 - User Main</string>
 	<key>PayloadIdentifier</key>
 	<string>com.cis.usersettings</string>
 	<key>PayloadOrganization</key>
@@ -153,7 +181,7 @@ This configuration profile consolidates multiple CIS macOS security requirements
 	<key>PayloadUUID</key>
 	<string>1C02002A-59B6-4CE4-990B-E6F77E37F1C0</string>
 	<key>PayloadVersion</key>
-	<integer>1</integer>
+	<integer>2</integer>
 	<key>TargetDeviceType</key>
 	<integer>5</integer>
 </dict>

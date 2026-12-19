@@ -1,6 +1,8 @@
 # mac-bootstrap
 
-Automated macOS provisioning and hardening for new developer workstations. The bootstrap flow installs Apple tooling, runs a curated Homebrew bundle, hardens the system with CIS-aligned scripts derived from the **CIS Apple macOS 15.0 Sequoia Benchmark v1.1.0 (06-30-2025)** as well as from the **CIS Apple macOS 26 Tahoe Benchmark v1.0.0 (2025-10-31)**, and applies opinionated shell/profile defaults so that a fresh Mac is ready for secure daily work within minutes.
+Automated macOS provisioning and hardening for new developer workstations. The bootstrap flow installs Apple tooling, runs a curated Homebrew bundle, hardens the system with CIS-aligned scripts derived from the **CIS Apple macOS 15.0 Sequoia Benchmark v1.1.0 (06-30-2025)** as well as from the **CIS Apple macOS 26 Tahoe Benchmark v1.0.0 (2025-10-31)**, and applies opinionated shell/profile defaults so that a fresh Mac is ready for secure daily work within minutes. The configuration profiles under `profiles/` follow the **CIS Apple macOS 27 Golden Gate Benchmark v1.0.0**.
+
+> **Note:** The profiles deliberately carry no `com.apple.MCX.TimeMachine` payload. MCX expands it into forced Time Machine defaults (automatic backups off, plus an exclusion that resolves to the Data volume), and every backup then fails with `BACKUP_FAILED_NO_SOURCE_VOLUMES`. Configure Time Machine in System Settings instead.
 
 ## Highlights
 
