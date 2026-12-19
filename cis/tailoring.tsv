@@ -1,0 +1,12 @@
+id	decision	reason
+2.1.1.3	exclude	Desktop and Documents sync to iCloud Drive is used on purpose.
+2.3.5.1	exclude	Profiles are installed by hand (no MDM). Blocking installation in System Settings would also block updates to these profiles.
+2.5.1.2	exclude	External intelligence extensions in Apple Intelligence are used on purpose.
+2.5.2.1	exclude	Siri is used on purpose. Voice activation and sharing of Siri, dictation and search data stay off (2.5.2.2, 2.6.3.2, 2.9.1).
+3.1	exclude	Apple has deprecated OpenBSM auditing. Security events are taken from the unified log and kept in a central SIEM.
+3.2	exclude	Part of OpenBSM auditing, which is not used (see 3.1).
+3.4	exclude	Part of OpenBSM auditing, which is not used (see 3.1).
+3.5	exclude	Part of OpenBSM auditing, which is not used (see 3.1).
+4.1	exclude	Bonjour advertising is needed for local services between the owner's own devices.
+5.2.7	exclude	No forced password expiry, following NIST SP 800-63B: the password is changed when it appears in a breach. Control MB.3 requires a check against known breaches at least every 90 days.
+5.8	exclude	Single-user device. A click-through banner at every login adds no protection; the login window message (2.11.3) states the terms.

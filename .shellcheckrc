@@ -1,0 +1,6 @@
+# Follow "source" directives relative to the file that contains them.
+source-path=SCRIPTDIR
+external-sources=true
+# Controls are called indirectly by cb_main (SC2329), and the result helpers
+# pass/fail take an optional message (SC2119).
+disable=SC2119,SC2329
