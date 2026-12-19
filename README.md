@@ -1,75 +1,95 @@
 # mac-bootstrap
 
-Automated macOS provisioning and hardening for new developer workstations. The bootstrap flow installs Apple tooling, runs a curated Homebrew bundle, hardens the system with CIS-aligned scripts derived from the **CIS Apple macOS 15.0 Sequoia Benchmark v1.1.0 (06-30-2025)** as well as from the **CIS Apple macOS 26 Tahoe Benchmark v1.0.0 (2025-10-31)**, and applies opinionated shell/profile defaults so that a fresh Mac is ready for secure daily work within minutes. The configuration profiles under `profiles/` follow the **CIS Apple macOS 27 Golden Gate Benchmark v1.0.0**.
+Sets up and hardens a Mac running **macOS 27 (Golden Gate)** along the
+**CIS Apple macOS 27 Benchmark v1.0.0**. Configuration profiles enforce every
+recommendation a profile can set; `cis/cis.sh` checks and fixes the rest.
+[docs/coverage.md](docs/coverage.md) lists all 127 recommendations and how
+each one is handled.
+
+Every step checks first and changes only what is missing or different, so
+`bootstrap.sh` can be run again at any time, for example after a macOS update.
 
 > **Note:** The profiles deliberately carry no `com.apple.MCX.TimeMachine` payload. MCX expands it into forced Time Machine defaults (automatic backups off, plus an exclusion that resolves to the Data volume), and every backup then fails with `BACKUP_FAILED_NO_SOURCE_VOLUMES`. Configure Time Machine in System Settings instead.
-
-## Highlights
-
-- **Turnkey bootstrap** – installs Xcode CLT, Homebrew, Brewfile packages, Fish + Starship, Tabby, and optional configuration profiles in one go via `bootstrap.sh`.
-- **Security first** – executes CIS Level 1/2 style checks under `cis/` with guardrails (temporary sudoers entry, per-script logging, graceful failure handling).
-- **Reproducible tooling** – Brewfile captures command-line apps, GUI casks, MAS apps, and fonts for deterministic provisioning.
-- **Shell experience** – ships curated Fish config, aliases, completions, and Starship prompt, plus Tabby terminal profile.
-- **Profile enrollment** – installs system/user configuration profiles (CIS baseline, Microsoft, 1Password, etc.) with idempotent checks.
-
-## Repository layout
-
-```
-bootstrap.sh                   # Primary entrypoint
-Brewfile                        # Homebrew bundle (CLI, casks, MAS, fonts)
-cis/                            # CIS control scripts grouped by control ID
-  cis_main.sh                  # Runner that iterates all control scripts
-  */*.sh                       # Individual remediation/audit scripts
-dotfiles/
-  fish/                        # Fish shell config + aliases
-  starship.toml                # Starship prompt theme
-  tabby/                       # Tabby terminal configuration
-profiles/
-  *.mobileconfig               # System & user configuration profiles
-  mailu/                       # Generator for the Mailu mail/calendar/contacts profile
-```
-
-## Requirements
-
-- macOS 13+ with administrator rights.
-- An Apple ID signed into the Mac App Store (for `mas` installs).
-- Internet access to download Xcode CLT, Homebrew, and Brew packages.
-- Willingness to log out or restart after shell/profile changes.
 
 ## Usage
 
 ```bash
-# From the repo root
-chmod +x bootstrap.sh
-./bootstrap.sh
+./bootstrap.sh --check    # report only; changes nothing
+./bootstrap.sh            # all steps; asks before each change
+./bootstrap.sh profiles cis   # selected steps only
 ```
 
-The script performs the following phases:
+Run it as your own administrator account, not with `sudo`. It asks for your
+password where root is needed. Options: `--check`, `--optional` (also install
+`Brewfile.optional`), `--yes` (do not ask), `--help`.
 
-1. Install Xcode Command Line Tools (prompts from Apple installer if needed).
-2. Install Homebrew and apply the curated `Brewfile`.
-3. Create a temporary sudoers exception so CIS scripts can run unattended, then execute every control script under `cis/`.
-4. Remove the temporary sudoers entry after hardening completes.
-5. Install the latest Python via `mise` (with a fallback to Homebrew `python`).
-6. Guide you through installing system and user `.mobileconfig` profiles, plus the Mailu accounts profile if `~/.config/mac-bootstrap/mailu.json` exists.
-7. Apply Fish, Starship, and Tabby configurations; register Fish as the default shell.
-8. Show final reminders (open a new terminal session, confirm settings, etc.).
+| Step | What it does |
+|---|---|
+| `clt` | Installs the Xcode Command Line Tools |
+| `homebrew` | Installs Homebrew from its release package after Gatekeeper has confirmed the Developer ID signature and Apple notarization. The script never pipes a download into a shell |
+| `packages` | Installs what is missing from `Brewfile` (and `Brewfile.optional` with `--optional`) without upgrading anything; run `brew upgrade` for that. App Store entries need an App Store sign-in |
+| `profiles` | Compares each profile in `profiles/` with the installed one (identifier and `PayloadUUID`), then opens missing or outdated profiles one at a time for installation in System Settings. Also renders the Mailu profile if `~/.config/mac-bootstrap/mailu.json` exists |
+| `cis` | Runs `sudo cis/cis.sh --apply` (or `--check`) |
+| `dotfiles` | Installs the fish drop-in `~/.config/fish/conf.d/mac-bootstrap.fish`, backing up any differing copy first. Copies the starship and Tabby configs only if none exist yet |
+| `shell` | Makes fish the login shell |
 
-> **Tip:** Run the script in a full-screen terminal and stay nearby—some steps (Xcode CLT install, profile enrollment) still require interactive confirmation.
+## CIS controls outside the profiles
 
-## State-of-the-art review (Dec 2025)
+```bash
+sudo cis/cis.sh --check            # audit, change nothing
+sudo cis/cis.sh --apply            # fix what has a safe automatic fix
+sudo cis/cis.sh --check --only 5.4,5.5
+cis/cis.sh --list                  # catalogue, no root needed
+```
 
-| Area | Status | Notes |
-| --- | --- | --- |
-| Shell scripting hygiene | 🟡 | `bootstrap.sh` uses `set -e`, but consider adding `set -uo pipefail`, double-quoting more variables, and replacing heredoc-in-sudo with a safer `tee` pattern for better lint compliance (ShellCheck SC2024/SC2155). |
-| CIS runner | 🟢 | `cis_main.sh` enumerates and sources scripts with sorting + per-script error handling; continue ensuring each individual control is idempotent and logs remediation results. |
-| Package management | 🟢 | Brewfile covers CLI, casks, MAS, and fonts; consider splitting optional/heavy casks (e.g., `mactex`) into a secondary Brewfile to trim defaults. |
-| Profile handling | 🟡 | User profiles rely on `open` + manual confirmation; long term consider `profiles install -path` with a notarized profile to avoid GUI steps. |
-| Secrets & credentials | 🔵 | No credential material checked in. If future scripts require secrets, integrate with `1Password CLI` or `sops` to keep them encrypted. |
-| CI / linting | 🔴 | No automated ShellCheck / action workflows yet. Add GitHub Actions (macOS-latest) to run `shellcheck` + `brew bundle check` for regression coverage. |
-| Documentation | 🟢 | This README now documents flow, requirements, and review notes. Keep it updated as controls evolve. |
+- **Safe to rerun.** Each control first audits. `--apply` fixes only failing controls, then audits them again, so the result shows `FIXED` only when the fix took effect.
+- **Isolated.** Every control runs in its own bash process with a clean environment, so one control cannot break or skip another.
+- **Report only where a fix needs a person:** pending updates (1.1, which can force a restart), SIP, SSV and AMFI (Recovery), unencrypted disks (erasing them), and the manual reviews.
+- **User settings belong to the user.** User-scope settings are written as the user logged in at the console, inside that user's session.
+- **sudo changes are validated.** They go into one drop-in, `/etc/sudoers.d/50-mac-bootstrap`, which `visudo` checks before and after each change. If the result is invalid, the previous state is restored.
+- **Backups and logs.** Files are backed up to `/Library/Application Support/mac-bootstrap/backup/` before they change. Every run writes a log to `/var/log/mac-bootstrap/`. Both are readable by root only.
+- **Exit code.** It is 0 only if no control failed or errored, so the runner can gate automation.
 
-Legend: 🟢 = solid, 🟡 = acceptable w/ room to improve, 🔵 = informational, 🔴 = missing.
+### Exceptions
+
+`cis/tailoring.tsv` lists the recommendations this setup deliberately does not
+apply, each with its reason. The runner skips those controls and
+`docs/coverage.md` shows them as exceptions. Add a line there rather than
+deleting a control.
+
+Passwords do not expire (5.2.7). Instead, as NIST SP 800-63B recommends, the
+password is changed when it appears in a breach. Check it at least every 90
+days; control MB.3 fails when the last clean check is older:
+
+```bash
+cis/password-breach-check.sh       # as yourself, not with sudo
+```
+
+It sends only the first five hex digits of the password's SHA-1 hash to the
+Have I Been Pwned Pwned Passwords service and compares the rest locally. It
+stores the date of a clean check, nothing about the password.
+
+### Adding a control
+
+Controls live in `cis/controls/<section>.sh`. Each one is a `#@` line
+(`id | level | scope | title`), an `audit_<id>` function that ends with
+`pass`, `fail`, `not_applicable` or `manual`, and, where an automatic fix is
+safe, a `fix_<id>` function. Dots in the id become underscores. The helpers are
+in `cis/lib/control.sh`. The code must run on the `/bin/bash` 3.2 that macOS
+ships.
+
+## Profiles
+
+| File | Scope | Content |
+|---|---|---|
+| `cis_macos_combined_system_profile.mobileconfig` | device | CIS settings in system scope |
+| `cis_macos_combined_user_profile.mobileconfig` | user | CIS settings in user scope, including password policy |
+| `microsoft_settings_user_profile.mobileconfig` | user | Microsoft telemetry and update settings |
+| `1password_settings_user_profile.mobileconfig` | user | 1Password settings |
+
+**Give a changed profile a new top-level `PayloadUUID`.** `bootstrap.sh`
+recognises an outdated installed profile by its UUID, and CI rejects a changed
+profile that keeps the old one.
 
 ## Mail, calendar and contacts (Mailu)
 
@@ -89,25 +109,40 @@ python3 profiles/mailu/render_profile.py --install
 
 **S/MIME:** Apple Mail on macOS uses any identity in the login keychain whose certificate matches the sender address. The S/MIME keys of the Mail payload only work on iOS. Import the `.p12` locally (Keychain Access, or `security import cert.p12 -k ~/Library/Keychains/login.keychain-db`) and keep it out of the repository; `*.p12` is git-ignored. Keep expired certificates in the keychain, because Mail needs them to decrypt older messages.
 
-## Customization tips
+## fish
 
-- **Brewfile overrides:** Fork the repo and maintain a `Brewfile.local` for team-specific additions, then invoke `brew bundle --file=Brewfile.local` after the main run.
-- **CIS scope:** Disable or adjust specific controls by removing their script or adding guards inside each script (e.g., check for managed devices vs. BYOD).
-- **Shell prefs:** Modify files under `dotfiles/` and re-run only the relevant section of `bootstrap.sh` if you do not need a full reinstall.
+`dotfiles/fish/conf.d/mac-bootstrap.fish` sets up Homebrew, starship, direnv,
+mise and the aliases. fish reads `conf.d` before `config.fish`, so keep
+personal additions in `config.fish`; the bootstrap never touches that file.
+Old copies of `config.fish` and `aliases.fish` from earlier versions of this
+repository are detected and reported.
 
-## Troubleshooting
+## Development
 
-- If a CIS control fails, the runner logs the warning but continues. Re-run the individual script manually (e.g., `bash cis/2_system_settings/2.3.3.2_disable_file_sharing.sh`).
-- For MAS installs (`mas "Xcode"`), ensure `mas` is signed into the same Apple ID as System Settings ➜ Apple ID.
-- When Fish becomes the default shell, macOS may prompt for admin approval the first time. Confirm via System Settings ➜ Privacy & Security if needed.
+```bash
+tests/lint.sh                       # syntax (bash 3.2), shellcheck, catalogue, tailoring, profiles
+BASE_REF=origin/main tests/lint.sh  # also: changed profiles have a new PayloadUUID
+```
 
-## Roadmap ideas
+GitHub Actions runs the same checks on macOS for every pull request.
 
-- Add GitHub Actions with ShellCheck + linting.
-- Provide an `apply_profiles.sh` helper that uses the `profiles` CLI for zero-click installs.
-- Introduce a `--dry-run` flag to `bootstrap.sh` to only print steps without executing.
-- Publish CIS control compliance reports (JSON/HTML) after each run.
+## Layout
+
+```
+bootstrap.sh            entry point
+Brewfile                core packages; Brewfile.optional for large apps
+cis/cis.sh              CIS runner
+cis/controls/           controls, one file per benchmark section
+cis/password-breach-check.sh  checks the login password against known breaches
+cis/lib/control.sh      helpers for controls
+cis/tailoring.tsv       deliberate exceptions with reasons
+docs/coverage.md        all recommendations and how each is handled
+dotfiles/               fish drop-in, starship and Tabby configuration
+lib/                    helpers for bootstrap.sh
+profiles/               configuration profiles and the Mailu generator
+tests/lint.sh           static checks
+```
 
 ## License
 
-Distributed under the [WTFPL](LICENSE) – do what the 🤘 you want.
+Distributed under the [WTFPL](LICENSE).

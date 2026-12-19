@@ -134,6 +134,8 @@
 			<false/>
 			<key>allowMailSummary</key>
 			<false/>
+			<key>allowMediaSharing</key>
+			<false/>
 			<key>allowMediaSharingModification</key>
 			<false/>
 			<key>allowNotesTranscription</key>
@@ -178,6 +180,8 @@
 			<string>55DD66C5-0BE2-4F8E-A4EF-257BDAD5BA29</string>
 			<key>PayloadVersion</key>
 			<integer>1</integer>
+			<key>LoginwindowText</key>
+			<string>Authorized use only. Activity on this Mac may be monitored and logged.</string>
 			<key>RetriesUntilHint</key>
 			<integer>0</integer>
 			<key>SHOWFULLNAME</key>
@@ -214,7 +218,7 @@ This configuration profile consolidates multiple CIS macOS security requirements
 	<key>PayloadType</key>
 	<string>Configuration</string>
 	<key>PayloadUUID</key>
-	<string>514F6441-2B4B-492A-9C15-AC1E58A070FE</string>
+	<string>324FDD48-B6F7-4315-A0C1-367518BDFAB1</string>
 	<key>PayloadVersion</key>
 	<integer>3</integer>
 	<key>TargetDeviceType</key>
