@@ -17,20 +17,6 @@
 			<integer>1</integer>
 		</dict>
 		<dict>
-			<key>BackupDestURL</key>
-			<string>smb://192.168.10.100/atm</string>
-			<key>PayloadDisplayName</key>
-			<string>Time Machine</string>
-			<key>PayloadIdentifier</key>
-			<string>com.apple.MCX.TimeMachine.B0C1C56A-AD21-4A89-BD5D-AD968B4CDF61</string>
-			<key>PayloadType</key>
-			<string>com.apple.MCX.TimeMachine</string>
-			<key>PayloadUUID</key>
-			<string>B0C1C56A-AD21-4A89-BD5D-AD968B4CDF61</string>
-			<key>PayloadVersion</key>
-			<integer>1</integer>
-		</dict>
-		<dict>
 			<key>EnableFirewall</key>
 			<true/>
 			<key>EnableStealthMode</key>
@@ -190,7 +176,7 @@ This configuration profile consolidates multiple CIS macOS security requirements
 	<key>PayloadUUID</key>
 	<string>514F6441-2B4B-492A-9C15-AC1E58A070FE</string>
 	<key>PayloadVersion</key>
-	<integer>1</integer>
+	<integer>2</integer>
 	<key>TargetDeviceType</key>
 	<integer>5</integer>
 </dict>
