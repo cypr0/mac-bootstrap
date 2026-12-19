@@ -26,6 +26,7 @@ dotfiles/
   tabby/                       # Tabby terminal configuration
 profiles/
   *.mobileconfig               # System & user configuration profiles
+  mailu/                       # Generator for the Mailu mail/calendar/contacts profile
 ```
 
 ## Requirements
@@ -50,7 +51,7 @@ The script performs the following phases:
 3. Create a temporary sudoers exception so CIS scripts can run unattended, then execute every control script under `cis/`.
 4. Remove the temporary sudoers entry after hardening completes.
 5. Install the latest Python via `mise` (with a fallback to Homebrew `python`).
-6. Guide you through installing system and user `.mobileconfig` profiles.
+6. Guide you through installing system and user `.mobileconfig` profiles, plus the Mailu accounts profile if `~/.config/mac-bootstrap/mailu.json` exists.
 7. Apply Fish, Starship, and Tabby configurations; register Fish as the default shell.
 8. Show final reminders (open a new terminal session, confirm settings, etc.).
 
@@ -69,6 +70,24 @@ The script performs the following phases:
 | Documentation | 🟢 | This README now documents flow, requirements, and review notes. Keep it updated as controls evolve. |
 
 Legend: 🟢 = solid, 🟡 = acceptable w/ room to improve, 🔵 = informational, 🔴 = missing.
+
+## Mail, calendar and contacts (Mailu)
+
+`profiles/mailu/render_profile.py` builds a user profile with IMAP/SMTP, CalDAV and CardDAV accounts for a Mailu server. The repository only holds the generator and `mailu.example.json`. Your addresses and host names go into `~/.config/mac-bootstrap/mailu.json`, outside the repository, and the generator refuses to write a rendered profile into the repository.
+
+```bash
+mkdir -p ~/.config/mac-bootstrap
+cp profiles/mailu/mailu.example.json ~/.config/mac-bootstrap/mailu.json   # then edit it
+python3 profiles/mailu/render_profile.py --install
+```
+
+- The profile carries no passwords. macOS asks for each account's password during installation and stores it in the keychain. The config is rejected if it contains a password, secret or token key.
+- `--install` stages the profile in System Settings and deletes the rendered file. Install it right away, because a staged profile expires after a few minutes.
+- Rendering the same config again gives the same payload UUIDs, so installing it replaces the accounts instead of adding a second set. Raise `profile_version` in the config after a change.
+- Accounts from a profile cannot be edited by hand. Remove any manually added account for the same mailbox after installing, or Mail shows it twice.
+- A profile cannot choose the defaults. Set them once by hand: Calendar → Settings → General → Default Calendar (otherwise new events go to the last selected calendar, which may be someone else's), Contacts → Settings → General → Default Account, and Mail → Settings → Composing → Send new messages from.
+
+**S/MIME:** Apple Mail on macOS uses any identity in the login keychain whose certificate matches the sender address. The S/MIME keys of the Mail payload only work on iOS. Import the `.p12` locally (Keychain Access, or `security import cert.p12 -k ~/Library/Keychains/login.keychain-db`) and keep it out of the repository; `*.p12` is git-ignored. Keep expired certificates in the keychain, because Mail needs them to decrypt older messages.
 
 ## Customization tips
 

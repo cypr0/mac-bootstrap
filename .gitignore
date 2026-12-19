@@ -75,6 +75,9 @@ coverage.xml
 htmlcov/
 
 # mac-bootstrap: local or runtime artifacts
+# Rendered account profiles and their config hold personal addresses
+mailu.json
+*.rendered.mobileconfig
 .cache/
 tmp/
 logs/
