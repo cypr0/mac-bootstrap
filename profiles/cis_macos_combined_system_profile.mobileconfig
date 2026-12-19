@@ -5,6 +5,16 @@
 	<key>PayloadContent</key>
 	<array>
 		<dict>
+			<key>AutomaticDownload</key>
+			<true/>
+			<key>AutomaticallyInstallAppUpdates</key>
+			<true/>
+			<key>AutomaticallyInstallMacOSUpdates</key>
+			<true/>
+			<key>ConfigDataInstall</key>
+			<true/>
+			<key>CriticalUpdateInstall</key>
+			<true/>
 			<key>PayloadDisplayName</key>
 			<string>Software Update</string>
 			<key>PayloadIdentifier</key>
@@ -37,6 +47,8 @@
 			<true/>
 			<key>DisableGuestAccount</key>
 			<true/>
+			<key>EnableGuestAccount</key>
+			<false/>
 			<key>PayloadDisplayName</key>
 			<string>Energy Saver, FileVault, Time Server, Mobile Accounts and Guest Account</string>
 			<key>PayloadIdentifier</key>
@@ -49,26 +61,28 @@
 			<integer>1</integer>
 			<key>com.apple.EnergySaver.desktop.ACPower</key>
 			<dict>
-				<key>Wake On Modem Ring</key>
+				<key>Wake On LAN</key>
 				<integer>0</integer>
-				<key>Wake on LAN</key>
+				<key>Wake On Modem Ring</key>
 				<integer>0</integer>
 			</dict>
 			<key>com.apple.EnergySaver.portable.ACPower</key>
 			<dict>
-				<key>Wake On Modem Ring</key>
+				<key>Wake On LAN</key>
 				<integer>0</integer>
-				<key>Wake on LAN</key>
+				<key>Wake On Modem Ring</key>
 				<integer>0</integer>
 			</dict>
 			<key>com.apple.EnergySaver.portable.BatteryPower</key>
 			<dict>
-				<key>Wake On Modem Ring</key>
+				<key>Wake On LAN</key>
 				<integer>0</integer>
-				<key>Wake on LAN</key>
+				<key>Wake On Modem Ring</key>
 				<integer>0</integer>
 			</dict>
 			<key>dontAllowFDEDisable</key>
+			<true/>
+			<key>forceInternetSharingOff</key>
 			<true/>
 			<key>timeZone</key>
 			<string>Europe/Berlin</string>
@@ -116,9 +130,17 @@
 			<true/>
 			<key>allowExternalIntelligenceIntegrationsSignIn</key>
 			<true/>
+			<key>allowMailSmartReplies</key>
+			<false/>
 			<key>allowMailSummary</key>
 			<false/>
 			<key>allowMediaSharingModification</key>
+			<false/>
+			<key>allowNotesTranscription</key>
+			<false/>
+			<key>allowNotesTranscriptionSummary</key>
+			<false/>
+			<key>allowSafariSummary</key>
 			<false/>
 			<key>allowWritingTools</key>
 			<false/>
@@ -144,6 +166,8 @@
 			<integer>900</integer>
 		</dict>
 		<dict>
+			<key>AdminMayDisableMCX</key>
+			<false/>
 			<key>PayloadDisplayName</key>
 			<string>Login Window</string>
 			<key>PayloadIdentifier</key>
@@ -158,13 +182,29 @@
 			<integer>0</integer>
 			<key>SHOWFULLNAME</key>
 			<true/>
+			<key>com.apple.login.mcx.DisableAutoLoginClient</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>PayloadDisplayName</key>
+			<string>Terminal</string>
+			<key>PayloadIdentifier</key>
+			<string>com.apple.Terminal.DF8A8FE9-0211-4B60-9285-BFB8568AFBF0</string>
+			<key>PayloadType</key>
+			<string>com.apple.Terminal</string>
+			<key>PayloadUUID</key>
+			<string>DF8A8FE9-0211-4B60-9285-BFB8568AFBF0</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>SecureKeyboardEntry</key>
+			<true/>
 		</dict>
 	</array>
 	<key>PayloadDescription</key>
 	<string>CIS macOS Hardening Profile – Configuration for system and application settings in system scope
 This configuration profile consolidates multiple CIS macOS security requirements that can be applied via system profiles. It includes settings for Terminal, Finder, Safari, and other system/application preferences where applicable. The profile enforces security and privacy configurations recommended by the CIS benchmark while reducing manual user interaction. It contains Level 1 and certain Level 2 requirements.</string>
 	<key>PayloadDisplayName</key>
-	<string>CIS Apple macOS 15.0 Sequoia Benchmark v1.1.0 - 06-30-2025 - System Main</string>
+	<string>CIS Apple macOS 27 Golden Gate Benchmark v1.0.0 - System Main</string>
 	<key>PayloadIdentifier</key>
 	<string>com.cis.systemsettings</string>
 	<key>PayloadOrganization</key>
@@ -176,7 +216,7 @@ This configuration profile consolidates multiple CIS macOS security requirements
 	<key>PayloadUUID</key>
 	<string>514F6441-2B4B-492A-9C15-AC1E58A070FE</string>
 	<key>PayloadVersion</key>
-	<integer>2</integer>
+	<integer>3</integer>
 	<key>TargetDeviceType</key>
 	<integer>5</integer>
 </dict>
