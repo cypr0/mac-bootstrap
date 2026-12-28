@@ -12,7 +12,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 rc=0
 problem() { printf 'FAIL: %s\n' "$*"; rc=1; }
 
-scripts=(bootstrap.sh lib/common.sh cis/cis.sh cis/password-breach-check.sh cis/lib/control.sh cis/controls/*.sh tests/lint.sh)
+scripts=(bootstrap.sh lib/common.sh cis/cis.sh cis/password-breach-check.sh cis/lib/control.sh cis/controls/*.sh tests/lint.sh tests/next-version.sh)
 
 echo "--- syntax (/bin/bash $(/bin/bash -c 'echo $BASH_VERSION'))"
 for f in "${scripts[@]}"; do

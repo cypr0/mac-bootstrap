@@ -1,0 +1,23 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":semanticCommits",
+    ":timezone(Europe/Berlin)",
+  ],
+  schedule: ["every weekend"],
+  // Compromised releases are usually pulled within the first days.
+  minimumReleaseAge: "3 days",
+  // Only the GitHub Actions carry versions here. The Brewfile names packages
+  // without one, so Homebrew always installs the current release.
+  packageRules: [
+    {
+      description: "Merge minor and patch updates once the lint check is green",
+      matchUpdateTypes: ["minor", "patch", "pin", "pinDigest", "digest"],
+      groupName: "GitHub Actions (non-major)",
+      automerge: true,
+      automergeType: "pr",
+    },
+  ],
+}

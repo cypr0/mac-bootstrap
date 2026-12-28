@@ -1,0 +1,40 @@
+name: release
+
+# Once a month, if anything changed since the last release. The next version
+# follows from the commit messages: "feat!:" or BREAKING CHANGE raises the major
+# number, "feat:" the minor number, everything else the patch number.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 1 * *"
+
+permissions: {}
+
+concurrency:
+  group: release
+
+jobs:
+  lint:
+    uses: ./.github/workflows/lint.yml
+    permissions:
+      contents: read
+
+  release:
+    needs: lint
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Release if there are changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(tests/next-version.sh)
+          if [[ -z "$tag" ]]; then echo "nothing new since the last release"; exit 0; fi
+          gh release create "$tag" --target "$GITHUB_SHA" --generate-notes
