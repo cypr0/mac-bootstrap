@@ -35,7 +35,6 @@ brew "kustomize"
 brew "kubeconform"
 brew "flux"
 brew "talosctl"
-brew "talhelper"
 
 # Documents
 brew "tesseract"            # OCR
