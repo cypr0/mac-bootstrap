@@ -46,8 +46,9 @@ cask "tabby"                # terminal
 cask "visual-studio-code"
 cask "lens"                 # Kubernetes IDE
 cask "nextcloud"
-cask "microsoft-office"
-cask "microsoft-teams"
+cask "microsoft-word"
+cask "microsoft-excel"
+cask "microsoft-powerpoint"
 cask "microsoft-auto-update"
 
 # Fonts
